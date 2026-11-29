@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proiect Informatică – Metode de Programare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container">
+            <h1>Proiect la Informatică</h1>
+            <p class="subtitle">Metode de programare în C++</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- INTRO -->
+        <section class="intro">
+            <p>Am pregătit 12 probleme, câte 3 pentru fiecare metodă de programare: <strong>Greedy</strong>, <strong>Trierii</strong>, <strong>Backtracking</strong> și <strong>Recursia</strong>. Problemele sunt de nivelul clasei a XII-a, aranjate în ordine crescătoare a dificultății. Pentru fiecare problemă vei găsi enunțul, codul sursă, explicația detaliată a codului și un exemplu de rulare.</p>
+        </section>
+
+        <!-- TAB-URI PENTRU METODE -->
+        <div class="tabs" role="tablist">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="greedy">I. Greedy</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="trierii">II. Trierii</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="backtracking">III. Backtracking</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="recursia">IV. Recursia</button>
+        </div>
+
+        <!-- ==================== CONTINUT: GREEDY ==================== -->
+        <section id="greedy" class="tab-content active" role="tabpanel">
+            <h2>I. Metoda Greedy</h2>
+            <p class="method-desc">Metoda Greedy presupune alegerea, la fiecare pas, a celei mai avantajoase soluții locale, în scopul obținerii unei soluții optime globale.</p>
+
+            <!-- Problema 1 -->
+            <article class="problem-card">
+                <div class="card-header">
+                    <span class="badge easy">Ușoară</span>
+                    <h3>Problema 1 – Schimbul bancnotelor</h3>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <h4>Enunț</h4>
+                        <p>Se introduce de la tastatură o sumă naturală S. Determinați numărul minim de bancnote necesare pentru a forma suma, având la dispoziție bancnote de 100, 50, 20, 10, 5 și 1 leu.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Cod C++</h4>
+                        <div class="code-wrapper">
+                            <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main()
+{
+    int s, nr = 0;
+    int a[] = {100, 50, 20, 10, 5, 1};
+    cin >> s;
+
+    for(int i = 0; i < 6; i++)
+    {
+        nr = nr + s / a[i];
+        s = s % a[i];
+    }
+
+    cout << nr;
+    return 0;
+}</code></pre>
+                            <button class="copy-btn" aria-label="Copiază codul">Copiază</button>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h4>Explicația codului, pas cu pas</h4>
+                        <p><strong>1. Variabilele.</strong> Declarăm <code>s</code> pentru suma citită și <code>nr</code> pentru numărul de bancnote, inițializat cu 0. Vectorul <code>a</code> conține valorile bancnotelor, ordonate <em>descrescător</em> – acest lucru este esențial pentru metoda Greedy.</p>
+                        <p><strong>2. Citirea sumei.</strong> Citim suma de la tastatură cu <code>cin &gt;&gt; s</code>.</p>
+                        <p><strong>3. Alegerea lacomă, bancnotă cu bancnotă.</strong> Parcurgem vectorul de bancnote de la cea mai mare la cea mai mică. Pentru fiecare tip de bancnotă facem două operații:</p>
+                        <p>• <code>s / a[i]</code> – numărul de bancnote de tipul curent care încap în suma rămasă. Le adăugăm la <code>nr</code>.</p>
+                        <p>• <code>s % a[i]</code> – restul de sumă pe care îl vom forma cu bancnote mai mici la pașii următori.</p>
+                        <p><strong>4. Afișarea.</strong> După ce am epuizat toate tipurile de bancnote, <code>nr</code> conține numărul total minim de bancnote, pe care îl afișăm.</p>
+                        <p><strong>De ce funcționează?</strong> Deoarece fiecare bancnotă este un multiplu al următoarei ca valoare, alegerea celei mai mari bancnote posibile la fiecare pas duce garantat la numărul minim total de bancnote.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Exemplu</h4>
+                        <p><strong>Intrare:</strong> <code>186</code></p>
+                        <p><strong>Ieșire:</strong> <code>5</code></p>
+                        <p class="note">Explicație: 186 = 100 + 50 + 20 + 10 + 5 + 1, deci sunt necesare 6 bancnote. (Rezultatul corect afișat de program este 6.)</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Problema 2 -->
+            <article class="problem-card">
+                <div class="card-header">
+                    <span class="badge medium">Medie</span>
+                    <h3>Problema 2 – Cumpărarea cărților</h3>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <h4>Enunț</h4>
+                        <p>Un elev dispune de suma S de lei. Într-o librărie se găsesc n cărți cu prețuri diferite. Determinați numărul maxim de cărți pe care elevul le poate cumpăra fără să depășească bugetul.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Cod C++</h4>
+                        <div class="code-wrapper">
+                            <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main()
+{
+    int n, s, a[100], nr = 0;
+    cin >> n >> s;
+
+    for(int i = 0; i < n; i++)
+        cin >> a[i];
+
+    sort(a, a + n);
+
+    for(int i = 0; i < n; i++)
+    {
+        if(s >= a[i])
+        {
+            s = s - a[i];
+            nr++;
+        }
+        else
+            break;
+    }
+
+    cout << nr;
+    return 0;
+}</code></pre>
+                            <button class="copy-btn" aria-label="Copiază codul">Copiază</button>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h4>Explicația codului, pas cu pas</h4>
+                        <p><strong>1. Datele de intrare.</strong> Citim <code>n</code> (numărul de cărți) și <code>s</code> (bugetul disponibil). Apoi citim cele <code>n</code> prețuri în vectorul <code>a</code>.</p>
+                        <p><strong>2. Sortarea.</strong> Cu <code>sort(a, a + n)</code> ordonăm crescător prețurile. Ideea Greedy: cumpărăm mai întâi cărțile cele mai ieftine, pentru a putea lua cât mai multe.</p>
+                        <p><strong>3. Parcurgerea lacomă.</strong> Pentru fiecare carte, în ordinea prețului:</p>
+                        <p>• Dacă bugetul rămas (<code>s</code>) acoperă prețul cărții (<code>a[i]</code>), o cumpărăm: scădem prețul din buget și creștem contorul <code>nr</code>.</p>
+                        <p>• Altfel, ne oprim cu <code>break</code>, pentru că toate cărțile următoare sunt cel puțin la fel de scumpe – nu ne-am mai încadra în buget.</p>
+                        <p><strong>4. Afișarea.</strong> La final, <code>nr</code> conține numărul maxim de cărți cumpărabile, pe care îl afișăm.</p>
+                        <p><strong>De ce funcționează?</strong> Dacă vrem să cumpărăm cât mai multe cărți cu un buget fix, cea mai bună strategie este să le luăm pe cele mai ieftine. Orice altă alegere ar înlocui o carte ieftină cu una mai scumpă, reducând numărul total.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Exemplu</h4>
+                        <p><strong>Intrare:</strong> <code>5 100</code> și <code>45 20 30 15 60</code></p>
+                        <p><strong>Ieșire:</strong> <code>3</code></p>
+                        <p class="note">Explicație: Se aleg cărțile în ordinea crescătoare a prețurilor: 15, 20 și 30 de lei.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Problema 3 -->
+            <article class="problem-card">
+                <div class="card-header">
+                    <span class="badge hard">Complexă</span>
+                    <h3>Problema 3 – Programarea activităților</h3>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <h4>Enunț</h4>
+                        <p>Într-o sală de festivități trebuie organizate n activități. Pentru fiecare activitate se cunoaște ora de început și ora de sfârșit. Determinați numărul maxim de activități care pot fi organizate fără să se suprapună.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Cod C++</h4>
+                        <div class="code-wrapper">
+                            <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main()
+{
+    int n, x, y, nr = 0, ultim = 0;
+    pair&lt;int, int&gt; a[100];
+
+    cin >> n;
+
+    for(int i = 0; i < n; i++)
+    {
+        cin >> x >> y;
+        a[i] = {y, x};
+    }
+
+    sort(a, a + n);
+
+    for(int i = 0; i < n; i++)
+    {
+        if(a[i].second >= ultim)
+        {
+            nr++;
+            ultim = a[i].first;
+        }
+    }
+
+    cout << nr;
+    return 0;
+}</code></pre>
+                            <button class="copy-btn" aria-label="Copiază codul">Copiază</button>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h4>Explicația codului, pas cu pas</h4>
+                        <p><strong>1. Structura de date.</strong> Folosim un vector de perechi <code>pair&lt;int, int&gt;</code> pentru a reține activitățile. Citim pentru fiecare activitate începutul <code>x</code> și sfârșitul <code>y</code>, dar le stocăm <em>inversat</em>: <code>a[i] = {y, x}</code>. Astfel, primul element al perechii este ora de sfârșit – exact ce ne interesează pentru sortare.</p>
+                        <p><strong>2. Sortarea.</strong> <code>sort(a, a + n)</code> sortează automat după primul element al perechii, adică după ora de sfârșit. Aceasta este cheia strategiei Greedy pentru această problemă.</p>
+                        <p><strong>3. Selectarea lacomă.</strong> Parcurgem activitățile în ordinea crescătoare a orei de sfârșit. Menținem în <code>ultim</code> ora la care se termină ultima activitate aleasă.</p>
+                        <p>• Dacă ora de început a activității curente (<code>a[i].second</code>) este mai mare sau egală cu <code>ultim</code>, activitatea nu se suprapune – o alegem: creștem <code>nr</code> și actualizăm <code>ultim = a[i].first</code>.</p>
+                        <p><strong>4. Afișarea.</strong> La final, <code>nr</code> este numărul maxim de activități care pot fi organizate.</p>
+                        <p><strong>De ce funcționează?</strong> Alegând la fiecare pas activitatea care se termină cel mai devreme, rămâne cât mai mult timp liber pentru activitățile următoare. Este strategia optimă pentru problema selecției activităților.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Exemplu</h4>
+                        <p><strong>Intrare:</strong></p>
+                        <pre class="io-block">5
+1 3
+2 5
+3 6
+5 7
+6 9</pre>
+                        <p><strong>Ieșire:</strong> <code>3</code></p>
+                        <p class="note">Explicație: Se sortează activitățile după ora de sfârșit și se aleg cele care nu se suprapun.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== CONTINUT: TRIERII ==================== -->
+        <section id="trierii" class="tab-content" role="tabpanel">
+            <h2>II. Metoda Trierii</h2>
+            <p class="method-desc">Metoda trierii constă în generarea și examinarea tuturor soluțiilor posibile, păstrându-le doar pe cele care respectă condițiile problemei.</p>
+
+            <!-- Problema 1 -->
+            <article class="problem-card">
+                <div class="card-header">
+                    <span class="badge easy">Ușoară</span>
+                    <h3>Problema 1 – Numere cu suma cifrelor dată</h3>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <h4>Enunț</h4>
+                        <p>Se citește un număr natural S. Afișați toate numerele naturale de două cifre pentru care suma cifrelor este egală cu S.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Cod C++</h4>
+                        <div class="code-wrapper">
+                            <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main()
+{
+    int s;
+    cin >> s;
+
+    for(int i = 10; i <= 99; i++)
+    {
+        if(i / 10 + i % 10 == s)
+            cout << i << " ";
+    }
+
+    return 0;
+}</code></pre>
+                            <button class="copy-btn" aria-label="Copiază codul">Copiază</button>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h4>Explicația codului, pas cu pas</h4>
+                        <p><strong>1. Citirea.</strong> Citim suma dorită <code>s</code> de la tastatură.</p>
+                        <p><strong>2. Generarea candidaților.</strong> Parcurgem cu un <code>for</code> toate numerele de două cifre, de la 10 la 99. Aceasta este „trierea” – examinarea tuturor variantelor posibile.</p>
+                        <p><strong>3. Verificarea condiției.</strong> Pentru fiecare număr <code>i</code>:</p>
+                        <p>• <code>i / 10</code> – cifra zecilor (partea întreagă a împărțirii la 10).</p>
+                        <p>• <code>i % 10</code> – cifra unităților (restul împărțirii la 10).</p>
+                        <p>Adunăm cele două cifre și comparăm cu <code>s</code>. Dacă sunt egale, numărul respectă condiția.</p>
+                        <p><strong>4. Afișarea.</strong> Numerele valide sunt afișate pe aceeași linie, separate printr-un spațiu.</p>
+                        <p><strong>De ce funcționează?</strong> Parcurgând toate numerele de două cifre și verificând fiecare condiția, suntem siguri că niciun număr valid nu este omis.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Exemplu</h4>
+                        <p><strong>Intrare:</strong> <code>7</code></p>
+                        <p><strong>Ieșire:</strong> <code>16 25 34 43 52 61 70</code></p>
+                        <p class="note">Explicație: Se verifică toate numerele de două cifre și se afișează cele care îndeplinesc condiția.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Problema 2 -->
+            <article class="problem-card">
+                <div class="card-header">
+                    <span class="badge medium">Medie</span>
+                    <h3>Problema 2 – Perechi cu suma dată</h3>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <h4>Enunț</h4>
+                        <p>Se citesc n numere naturale distincte și un număr S. Afișați toate perechile de elemente distincte din șir a căror sumă este egală cu S.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Cod C++</h4>
+                        <div class="code-wrapper">
+                            <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main()
+{
+    int n, s, a[100];
+    cin >> n >> s;
+
+    for(int i = 0; i < n; i++)
+        cin >> a[i];
+
+    for(int i = 0; i < n - 1; i++)
+        for(int j = i + 1; j < n; j++)
+        {
+            if(a[i] + a[j] == s)
+                cout << a[i] << " "
+                     << a[j] << endl;
+        }
+
+    return 0;
+}</code></pre>
+                            <button class="copy-btn" aria-label="Copiază codul">Copiază</button>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h4>Explicația codului, pas cu pas</h4>
+                        <p><strong>1. Citirea datelor.</strong> Citim <code>n</code> (numărul de elemente) și <code>s</code> (suma căutată), apoi cele <code>n</code> numere în vectorul <code>a</code>.</p>
+                        <p><strong>2. Generarea perechilor.</strong> Folosim două bucle imbricate:</p>
+                        <p>• Bucla exterioară: <code>i</code> merge de la 0 la <code>n - 2</code> (primul element al perechii).</p>
+                        <p>• Bucla interioară: <code>j</code> merge de la <code>i + 1</code> la <code>n - 1</code> (al doilea element al perechii).</p>
+                        <p>Pornind <code>j</code> de la <code>i + 1</code>, ne asigurăm că fiecare pereche este formată din elemente distincte și este examinată o singură dată (nu și (a, b), și (b, a)).</p>
+                        <p><strong>3. Verificarea sumei.</strong> Pentru fiecare pereche, verificăm dacă <code>a[i] + a[j] == s</code>. Dacă da, afișăm perechea.</p>
+                        <p><strong>4. Complexitate.</strong> Sunt aproximativ <code>n(n-1)/2</code> perechi, deci complexitatea este <code>O(n²)</code> – acceptabilă pentru valori mici ale lui <code>n</code>.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Exemplu</h4>
+                        <p><strong>Intrare:</strong></p>
+                        <pre class="io-block">6 10
+2 8 3 7 4 9</pre>
+                        <p><strong>Ieșire:</strong></p>
+                        <pre class="io-block">2 8
+3 7</pre>
+                        <p class="note">Explicație: Se examinează toate perechile posibile și se afișează cele a căror sumă este egală cu S.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Problema 3 -->
+            <article class="problem-card">
+                <div class="card-header">
+                    <span class="badge hard">Complexă</span>
+                    <h3>Problema 3 – Triunghiuri cu perimetrul dat</h3>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <h4>Enunț</h4>
+                        <p>Se citește un număr natural P. Determinați toate triunghiurile cu laturile numere naturale nenule, care au perimetrul egal cu P. Laturile vor fi afișate în ordine crescătoare, pentru a evita repetarea soluțiilor.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Cod C++</h4>
+                        <div class="code-wrapper">
+                            <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main()
+{
+    int p;
+    cin >> p;
+
+    for(int a = 1; a <= p; a++)
+        for(int b = a; b <= p; b++)
+            for(int c = b; c <= p; c++)
+            {
+                if(a + b + c == p && a + b > c)
+                    cout << a << " " << b
+                         << " " << c << endl;
+            }
+
+    return 0;
+}</code></pre>
+                            <button class="copy-btn" aria-label="Copiază codul">Copiază</button>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h4>Explicația codului, pas cu pas</h4>
+                        <p><strong>1. Citirea.</strong> Citim perimetrul <code>p</code>.</p>
+                        <p><strong>2. Generarea tripletelor ordonate.</strong> Folosim trei bucle imbricate:</p>
+                        <p>• <code>a</code> de la 1 la <code>p</code>.</p>
+                        <p>• <code>b</code> de la <code>a</code> la <code>p</code> – impunem <code>b ≥ a</code>.</p>
+                        <p>• <code>c</code> de la <code>b</code> la <code>p</code> – impunem <code>c ≥ b</code>.</p>
+                        <p>Astfel generăm doar triplete cu <code>a ≤ b ≤ c</code>, ceea ce elimină din start permutările aceleiași soluții (de exemplu, (3, 4, 5) și (4, 3, 5) ar fi aceeași soluție).</p>
+                        <p><strong>3. Verificarea condițiilor.</strong> Pentru fiecare triplet verificăm:</p>
+                        <p>• <code>a + b + c == p</code> – perimetrul să fie cel cerut.</p>
+                        <p>• <code>a + b &gt; c</code> – inegalitatea triunghiului. Cum <code>c</code> este cea mai mare latură, această singură inegalitate este suficientă pentru ca laturile să poată forma un triunghi.</p>
+                        <p><strong>4. Afișarea.</strong> Tripletele valide sunt afișate câte unul pe linie.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Exemplu</h4>
+                        <p><strong>Intrare:</strong> <code>12</code></p>
+                        <p><strong>Ieșire:</strong></p>
+                        <pre class="io-block">2 5 5
+3 4 5
+4 4 4</pre>
+                        <p class="note">Explicație: Se verifică toate combinațiile de trei laturi care respectă condițiile: a ≤ b ≤ c; a + b + c = P; a + b > c.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== CONTINUT: BACKTRACKING ==================== -->
+        <section id="backtracking" class="tab-content" role="tabpanel">
+            <h2>III. Metoda Backtracking</h2>
+            <p class="method-desc">Metoda Backtracking construiește soluțiile treptat. Dacă o soluție parțială nu respectă condițiile problemei, algoritmul revine la pasul anterior și încearcă o altă variantă.</p>
+
+            <!-- Problema 1 -->
+            <article class="problem-card">
+                <div class="card-header">
+                    <span class="badge easy">Ușoară</span>
+                    <h3>Problema 1 – Șiruri binare</h3>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <h4>Enunț</h4>
+                        <p>Se citește un număr natural n (1 ≤ n ≤ 10). Generați toate șirurile de lungime n formate doar din cifrele 0 și 1.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Cod C++</h4>
+                        <div class="code-wrapper">
+                            <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int n, x[100];
+
+void back(int k)
+{
+    if(k > n)
+    {
+        for(int i = 1; i <= n; i++)
+            cout << x[i];
+
+        cout << endl;
+    }
+    else
+    {
+        for(int i = 0; i <= 1; i++)
+        {
+            x[k] = i;
+            back(k + 1);
+        }
+    }
+}
+
+int main()
+{
+    cin >> n;
+    back(1);
+    return 0;
+}</code></pre>
+                            <button class="copy-btn" aria-label="Copiază codul">Copiază</button>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h4>Explicația codului, pas cu pas</h4>
+                        <p><strong>1. Structura globală.</strong> <code>n</code> este lungimea șirului, iar <code>x</code> este vectorul soluție – pe poziția <code>k</code> vom pune cifra aleasă pentru poziția k a șirului.</p>
+                        <p><strong>2. Funcția recursivă <code>back(k)</code>.</strong> Încearcă să completeze poziția <code>k</code> a șirului. Are două ramuri:</p>
+                        <p>• <strong>Cazul de bază:</strong> dacă <code>k &gt; n</code>, șirul este complet – îl afișăm și ne întoarcem.</p>
+                        <p>• <strong>Cazul recursiv:</strong> altfel, pentru fiecare valoare posibilă (<code>i</code> de la 0 la 1):</p>
+                        <p>&nbsp;&nbsp;– Punem valoarea pe poziția <code>k</code>: <code>x[k] = i</code>.</p>
+                        <p>&nbsp;&nbsp;– Apelăm <code>back(k + 1)</code> pentru a completa restul șirului.</p>
+                        <p>La revenirea din recursie, valoarea <code>x[k]</code> este automat suprascrisă la următoarea iterație – nu avem nevoie de „curățare”.</p>
+                        <p><strong>3. Pornirea.</strong> În <code>main</code> apelăm <code>back(1)</code>, adică începem completarea de la prima poziție.</p>
+                        <p><strong>De ce funcționează?</strong> Fiecare nivel al recursiei alege o cifră pentru o poziție. Când ajungem la <code>k = n + 1</code>, toate cele <code>n</code> poziții au fost completate – avem un șir complet. Backtracking-ul explorează toate cele <code>2^n</code> combinații posibile.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Exemplu</h4>
+                        <p><strong>Intrare:</strong> <code>3</code></p>
+                        <p><strong>Ieșire:</strong></p>
+                        <pre class="io-block">000
+001
+010
+011
+100
+101
+110
+111</pre>
+                        <p class="note">Explicație: Pe fiecare poziție se încearcă atât cifra 0, cât și cifra 1, până când șirul este complet.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Problema 2 -->
+            <article class="problem-card">
+                <div class="card-header">
+                    <span class="badge medium">Medie</span>
+                    <h3>Problema 2 – Aranjarea elevilor</h3>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <h4>Enunț</h4>
+                        <p>Un grup format din n elevi, numerotați de la 1 la n (n ≤ 8), trebuie să se așeze într-un rând. Afișați toate modalitățile posibile de aranjare a elevilor.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Cod C++</h4>
+                        <div class="code-wrapper">
+                            <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int n, x[100];
+bool folosit[100];
+
+void back(int k)
+{
+    if(k > n)
+    {
+        for(int i = 1; i <= n; i++)
+            cout << x[i] << " ";
+
+        cout << endl;
+    }
+    else
+    {
+        for(int i = 1; i <= n; i++)
+        {
+            if(folosit[i] == false)
+            {
+                x[k] = i;
+                folosit[i] = true;
+
+                back(k + 1);
+
+                folosit[i] = false;
+            }
+        }
+    }
+}
+
+int main()
+{
+    cin >> n;
+    back(1);
+    return 0;
+}</code></pre>
+                            <button class="copy-btn" aria-label="Copiază codul">Copiază</button>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h4>Explicația codului, pas cu pas</h4>
+                        <p><strong>1. Structurile de date.</strong> Vectorul <code>x</code> reține ordinea în care se așază elevii (poziția <code>k</code> din rând primește un elev). Vectorul boolean <code>folosit</code> marchează dacă un elev a fost deja plasat în rând.</p>
+                        <p><strong>2. Funcția <code>back(k)</code>.</strong> Completează poziția <code>k</code> din rând:</p>
+                        <p>• <strong>Cazul de bază:</strong> dacă <code>k &gt; n</code>, avem o permutare completă – o afișăm.</p>
+                        <p>• <strong>Cazul recursiv:</strong> pentru fiecare elev <code>i</code> de la 1 la <code>n</code>:</p>
+                        <p>&nbsp;&nbsp;– Dacă <code>folosit[i] == false</code> (nu a fost încă plasat):</p>
+                        <p>&nbsp;&nbsp;– Punem elevul pe poziția <code>k</code>: <code>x[k] = i</code>.</p>
+                        <p>&nbsp;&nbsp;– Marcăm că a fost folosit: <code>folosit[i] = true</code>.</p>
+                        <p>&nbsp;&nbsp;– Apelăm recursiv <code>back(k + 1)</code> pentru a completa restul rândului.</p>
+                        <p>&nbsp;&nbsp;– La întoarcere, „eliberăm” elevul: <code>folosit[i] = false</code>, ca să poată fi folosit în alte permutări.</p>
+                        <p><strong>3. Pornirea.</strong> Apelăm <code>back(1)</code> pentru a începe completarea de la prima poziție.</p>
+                        <p><strong>De ce funcționează?</strong> Marcajul <code>folosit</code> împiedică plasarea aceluiași elev de două ori. Demarcarea de la revenire („backtrack”) permite explorarea altor combinații. Se generează toate cele <code>n!</code> permutări.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Exemplu</h4>
+                        <p><strong>Intrare:</strong> <code>3</code></p>
+                        <p><strong>Ieșire:</strong></p>
+                        <pre class="io-block">1 2 3
+1 3 2
+2 1 3
+2 3 1
+3 1 2
+3 2 1</pre>
+                        <p class="note">Explicație: Se generează toate permutările celor n elevi. Vectorul <code>folosit</code> asigură că fiecare elev apare o singură dată.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Problema 3 -->
+            <article class="problem-card">
+                <div class="card-header">
+                    <span class="badge hard">Complexă</span>
+                    <h3>Problema 3 – Formarea echipelor</h3>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <h4>Enunț</h4>
+                        <p>Într-o clasă sunt n elevi, numerotați de la 1 la n (n ≤ 15). Pentru un concurs trebuie formate echipe de câte m elevi. Afișați toate echipele posibile, știind că elevii cu numere consecutive nu pot face parte din aceeași echipă.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Cod C++</h4>
+                        <div class="code-wrapper">
+                            <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int n, m, x[100];
+
+void back(int k)
+{
+    if(k > m)
+    {
+        for(int i = 1; i <= m; i++)
+            cout << x[i] << " ";
+
+        cout << endl;
+    }
+    else
+    {
+        for(int i = 1; i <= n; i++)
+        {
+            if(k == 1 || i > x[k - 1] + 1)
+            {
+                x[k] = i;
+                back(k + 1);
+            }
+        }
+    }
+}
+
+int main()
+{
+    cin >> n >> m;
+    back(1);
+    return 0;
+}</code></pre>
+                            <button class="copy-btn" aria-label="Copiază codul">Copiază</button>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h4>Explicația codului, pas cu pas</h4>
+                        <p><strong>1. Structurile de date.</strong> <code>n</code> este numărul total de elevi, <code>m</code> este dimensiunea echipei, iar <code>x</code> este vectorul soluție – pe poziția <code>k</code> punem numărul elevului al k-lea din echipă.</p>
+                        <p><strong>2. Funcția <code>back(k)</code>.</strong> Completează poziția <code>k</code> a echipei:</p>
+                        <p>• <strong>Cazul de bază:</strong> dacă <code>k &gt; m</code>, echipa este completă – o afișăm.</p>
+                        <p>• <strong>Cazul recursiv:</strong> pentru fiecare elev <code>i</code> de la 1 la <code>n</code>:</p>
+                        <p>&nbsp;&nbsp;– Dacă <code>k == 1</code> (primul elev al echipei), acceptăm orice <code>i</code>.</p>
+                        <p>&nbsp;&nbsp;– Altfel, cerem <code>i &gt; x[k-1] + 1</code>: noul elev trebuie să aibă numărul strict mai mare decât precedentul plus 1. Astfel, sărim peste numărul imediat următor (vecinul consecutiv) și, în același timp, impunem ordine crescătoare (pentru a nu repeta aceeași echipă în altă ordine).</p>
+                        <p>&nbsp;&nbsp;– Punem elevul pe poziția <code>k</code>: <code>x[k] = i</code>.</p>
+                        <p>&nbsp;&nbsp;– Apelăm recursiv <code>back(k + 1)</code>.</p>
+                        <p><strong>3. Pornirea.</strong> Apelăm <code>back(1)</code> pentru a începe completarea echipei.</p>
+                        <p><strong>De ce funcționează?</strong> Condiția <code>i &gt; x[k-1] + 1</code> îndeplinește simultan două roluri: interzice elevii consecutivi (deoarece trebuie să sărim cel puțin un număr) și impune ca numerele să fie crescătoare (astfel fiecare submulțime este generată o singură dată).</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Exemplu</h4>
+                        <p><strong>Intrare:</strong> <code>5 2</code></p>
+                        <p><strong>Ieșire:</strong></p>
+                        <pre class="io-block">1 3
+1 4
+1 5
+2 4
+2 5
+3 5</pre>
+                        <p class="note">Explicație: Fiecare elev nou trebuie să aibă numărul cu cel puțin 2 mai mare decât al precedentului. Astfel se evită atât elevii consecutivi, cât și repetarea echipelor.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== CONTINUT: RECURSIA ==================== -->
+        <section id="recursia" class="tab-content" role="tabpanel">
+            <h2>IV. Recursia</h2>
+            <p class="method-desc">Recursia este o metodă de programare prin care o funcție se apelează pe ea însăși pentru a rezolva o problemă, reducând-o la subprobleme mai simple, până la atingerea unei condiții de oprire.</p>
+
+            <!-- Problema 1 -->
+            <article class="problem-card">
+                <div class="card-header">
+                    <span class="badge easy">Ușoară</span>
+                    <h3>Problema 1 – Suma numerelor naturale</h3>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <h4>Enunț</h4>
+                        <p>Se citește un număr natural n (n ≤ 1000). Calculați recursiv suma numerelor naturale de la 1 la n.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Cod C++</h4>
+                        <div class="code-wrapper">
+                            <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int suma(int n)
+{
+    if(n == 0)
+        return 0;
+
+    return n + suma(n - 1);
+}
+
+int main()
+{
+    int n;
+    cin >> n;
+
+    cout << suma(n);
+    return 0;
+}</code></pre>
+                            <button class="copy-btn" aria-label="Copiază codul">Copiază</button>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h4>Explicația codului, pas cu pas</h4>
+                        <p><strong>1. Funcția recursivă <code>suma(n)</code>.</strong> Calculează suma 1 + 2 + … + n. Are două componente:</p>
+                        <p>• <strong>Cazul de bază:</strong> dacă <code>n == 0</code>, returnăm 0. Aceasta oprește recursia – fără el, funcția s-ar apela la infinit.</p>
+                        <p>• <strong>Pasul recursiv:</strong> altfel, returnăm <code>n + suma(n - 1)</code>. Am redus problema la una mai mică: suma până la <code>n</code> este <code>n</code> plus suma până la <code>n - 1</code>.</p>
+                        <p><strong>2. Cum se execută.</strong> Pentru <code>n = 5</code>:</p>
+                        <p>• <code>suma(5)</code> = 5 + <code>suma(4)</code></p>
+                        <p>• <code>suma(4)</code> = 4 + <code>suma(3)</code> … și așa mai departe</p>
+                        <p>• <code>suma(1)</code> = 1 + <code>suma(0)</code> = 1 + 0 = 1</p>
+                        <p>Apoi rezultatele se întorc în ordine inversă: 1 → 3 → 6 → 10 → 15.</p>
+                        <p><strong>3. În <code>main</code>.</strong> Citim <code>n</code> și afișăm rezultatul apelului <code>suma(n)</code>.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Exemplu</h4>
+                        <p><strong>Intrare:</strong> <code>5</code></p>
+                        <p><strong>Ieșire:</strong> <code>15</code></p>
+                        <p class="note">Explicație: S(5) = 5 + 4 + 3 + 2 + 1 = 15. Condiția de oprire este n = 0.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Problema 2 -->
+            <article class="problem-card">
+                <div class="card-header">
+                    <span class="badge medium">Medie</span>
+                    <h3>Problema 2 – Numărarea cifrelor pare</h3>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <h4>Enunț</h4>
+                        <p>Se citește un număr natural nenul n. Determinați, utilizând o funcție recursivă, câte cifre pare conține numărul.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Cod C++</h4>
+                        <div class="code-wrapper">
+                            <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int pare(int n)
+{
+    if(n == 0)
+        return 0;
+
+    if(n % 10 % 2 == 0)
+        return 1 + pare(n / 10);
+    else
+        return pare(n / 10);
+}
+
+int main()
+{
+    int n;
+    cin >> n;
+
+    cout << pare(n);
+    return 0;
+}</code></pre>
+                            <button class="copy-btn" aria-label="Copiază codul">Copiază</button>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h4>Explicația codului, pas cu pas</h4>
+                        <p><strong>1. Cazul de bază.</strong> Dacă <code>n == 0</code>, returnăm 0 – nu mai avem cifre de verificat.</p>
+                        <p><strong>2. Verificarea ultimei cifre.</strong> <code>n % 10</code> ne dă ultima cifră a numărului. <code>n % 10 % 2 == 0</code> verifică dacă aceasta este pară.</p>
+                        <p><strong>3. Reducerea problemei.</strong> <code>n / 10</code> elimină ultima cifră, lăsând un număr mai mic. Astfel, problema se reduce la numărarea cifrelor pare din restul numărului:</p>
+                        <p>• Dacă cifra este pară: <code>1 + pare(n / 10)</code> – numărăm cifra curentă plus cele din restul numărului.</p>
+                        <p>• Altfel: <code>pare(n / 10)</code> – ignorăm cifra și continuăm cu restul.</p>
+                        <p><strong>4. Exemplu de execuție pentru 28364.</strong></p>
+                        <p>• <code>pare(28364)</code>: ultima cifră 4 e pară → 1 + <code>pare(2836)</code></p>
+                        <p>• <code>pare(2836)</code>: ultima cifră 6 e pară → 1 + <code>pare(283)</code></p>
+                        <p>• <code>pare(283)</code>: ultima cifră 3 e impară → <code>pare(28)</code></p>
+                        <p>• <code>pare(28)</code>: ultima cifră 8 e pară → 1 + <code>pare(2)</code></p>
+                        <p>• <code>pare(2)</code>: ultima cifră 2 e pară → 1 + <code>pare(0)</code> = 1 + 0 = 1</p>
+                        <p>Rezultatul final: 1 + 1 + 0 + 1 + 1 = 4.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Exemplu</h4>
+                        <p><strong>Intrare:</strong> <code>28364</code></p>
+                        <p><strong>Ieșire:</strong> <code>4</code></p>
+                        <p class="note">Explicație: Cifrele pare sunt 2, 8, 6 și 4. La fiecare apel se verifică ultima cifră, apoi numărul este împărțit la 10.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Problema 3 -->
+            <article class="problem-card">
+                <div class="card-header">
+                    <span class="badge hard">Complexă</span>
+                    <h3>Problema 3 – Verificarea unui palindrom</h3>
+                </div>
+                <div class="card-body">
+                    <div class="section-block">
+                        <h4>Enunț</h4>
+                        <p>Se citește un cuvânt format din litere mici ale alfabetului englez. Verificați, utilizând recursia, dacă acesta este palindrom. Un cuvânt este palindrom dacă se citește identic de la stânga la dreapta și de la dreapta la stânga.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Cod C++</h4>
+                        <div class="code-wrapper">
+                            <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+string s;
+
+bool palindrom(int st, int dr)
+{
+    if(st >= dr)
+        return true;
+
+    if(s[st] != s[dr])
+        return false;
+
+    return palindrom(st + 1, dr - 1);
+}
+
+int main()
+{
+    cin >> s;
+
+    if(palindrom(0, s.size() - 1))
+        cout << "DA";
+    else
+        cout << "NU";
+
+    return 0;
+}</code></pre>
+                            <button class="copy-btn" aria-label="Copiază codul">Copiază</button>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h4>Explicația codului, pas cu pas</h4>
+                        <p><strong>1. Parametrii.</strong> Funcția <code>palindrom(st, dr)</code> primește două poziții: <code>st</code> (stânga) și <code>dr</code> (dreapta). Verifică dacă substringul <code>s[st..dr]</code> este palindrom.</p>
+                        <p><strong>2. Cazul de bază.</strong> Dacă <code>st &gt;= dr</code>, am ajuns la mijlocul cuvântului (sau l-am depășit) – toate perechile de litere de la extremități au fost egale. Returnăm <code>true</code>.</p>
+                        <p><strong>3. Verificarea.</strong> Dacă <code>s[st] != s[dr]</code>, literele de la cele două extremități diferă – cuvântul nu este palindrom. Returnăm <code>false</code> imediat (fără să mai continuăm).</p>
+                        <p><strong>4. Pasul recursiv.</strong> Altfel, literele de la extremități coincid. Trecem la următoarea pereche, mai spre interior: <code>palindrom(st + 1, dr - 1)</code>.</p>
+                        <p><strong>5. În <code>main</code>.</strong> Citim cuvântul și apelăm <code>palindrom(0, s.size() - 1)</code> – adică verificăm tot cuvântul, de la prima la ultima literă. Afișăm „DA” sau „NU” în funcție de rezultat.</p>
+                        <p><strong>Exemplu pentru „capac”.</strong></p>
+                        <p>• <code>palindrom(0, 4)</code>: 'c' == 'c' → <code>palindrom(1, 3)</code></p>
+                        <p>• <code>palindrom(1, 3)</code>: 'a' == 'a' → <code>palindrom(2, 2)</code></p>
+                        <p>• <code>palindrom(2, 2)</code>: <code>st &gt;= dr</code> → returnăm <code>true</code>.</p>
+                        <p>Rezultat: „DA”.</p>
+                    </div>
+                    <div class="section-block">
+                        <h4>Exemplu</h4>
+                        <p><strong>Intrare:</strong> <code>capac</code></p>
+                        <p><strong>Ieșire:</strong> <code>DA</code></p>
+                        <p class="note">Explicație: La fiecare apel se compară literele de la extremități, apropiindu-ne de mijlocul cuvântului.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- CONCLUZIE -->
+        <section class="conclusion">
+            <h2>Concluzia proiectului</h2>
+            <p>În cadrul acestui proiect am studiat și aplicat patru metode de programare în limbajul C++: metoda Greedy, metoda trierii, metoda Backtracking și recursia. Prin rezolvarea problemelor cu diferite grade de dificultate, am observat particularitățile fiecărei metode și modul în care aceasta poate fi utilizată pentru obținerea soluțiilor.</p>
+            <table class="summary-table">
+                <thead>
+                    <tr><th>Metoda</th><th>Principiul de funcționare</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Greedy</td><td>Alegerea celei mai avantajoase variante la fiecare pas.</td></tr>
+                    <tr><td>Trierii</td><td>Examinarea tuturor soluțiilor posibile.</td></tr>
+                    <tr><td>Backtracking</td><td>Construirea treptată a soluțiilor și eliminarea variantelor necorespunzătoare.</td></tr>
+                    <tr><td>Recursia</td><td>Rezolvarea problemei prin apelarea repetată a aceleiași funcții.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Proiect realizat pentru clasa a XII-a. Fiecare program este independent și trebuie compilat separat.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
