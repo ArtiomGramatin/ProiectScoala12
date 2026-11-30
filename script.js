@@ -1,4 +1,5 @@
-// ========== TAB-URI ==========
+
+
 document.addEventListener('DOMContentLoaded', () => {
     const tabButtons = document.querySelectorAll('.tab-btn');
     const tabContents = document.querySelectorAll('.tab-content');
@@ -7,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
         button.addEventListener('click', () => {
             const targetId = button.dataset.tab;
 
-            // Elimină clasa activă de la toate butoanele și conținuturile
             tabButtons.forEach(btn => {
                 btn.classList.remove('active');
                 btn.setAttribute('aria-selected', 'false');
@@ -16,14 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 content.classList.remove('active');
             });
 
-            // Activează butonul și conținutul selectat
             button.classList.add('active');
             button.setAttribute('aria-selected', 'true');
             document.getElementById(targetId).classList.add('active');
         });
     });
-
-    // ========== COPIERE COD ==========
     const copyButtons = document.querySelectorAll('.copy-btn');
 
     copyButtons.forEach(button => {
@@ -32,8 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const codeBlock = wrapper.querySelector('pre code');
 
             if (!codeBlock) return;
-
-            // Obține textul codului, păstrând formatarea originală
             const codeText = codeBlock.textContent;
 
             try {
@@ -46,7 +41,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     button.classList.remove('copied');
                 }, 2000);
             } catch (err) {
-                // Fallback pentru browsere mai vechi
                 const textarea = document.createElement('textarea');
                 textarea.value = codeText;
                 textarea.style.position = 'fixed';
